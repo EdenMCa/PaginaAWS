@@ -45,4 +45,4 @@ GitHub:
 
 ## 📄 Licencia
 
-Proyecto con fines educativos. No afiliado a Amazon Web Services, Inc.
+Proyecto con fines educativos.
