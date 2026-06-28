@@ -12,7 +12,7 @@ Proyecto académico desarrollado para demostrar la configuración, el despliegue
 
 ```
 .
-├── index.html      # Página web estática autocontenida (HTML + CSS embebido)
+├── index.html      # Página web estática 
 └── README.md       # Este archivo
 ```
 
