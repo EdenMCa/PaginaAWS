@@ -38,6 +38,7 @@ Desarrollado como proyecto académico para la **Licenciatura en Informática** �
 
 GitHub: 
 [@EdenMCa](https://github.com/EdenMCa)
+[@RafaelDiaz01](https://github.com/RafaelDiaz01)
 
 
 ---
