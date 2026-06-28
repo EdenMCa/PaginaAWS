@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué es AWS? — Amazon Web Services</title>
+<meta name="description" content="Una introducción a Amazon Web Services: computación en la nube, infraestructura global, servicios principales y el modelo de responsabilidad compartida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15202E;          /* squid ink */
+    --ink-soft:#22303F;
+    --orange:#FF9900;       /* AWS orange */
+    --orange-deep:#EC7211;
+    --sky:#4FB6E0;          /* cloud accent */
+    --paper:#F7F9FB;
+    --paper-warm:#FFFFFF;
+    --line:#E2E8EF;
+    --text:#1A2433;
+    --text-soft:#54637A;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--text);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-0.02em;line-height:1.1}
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--orange-deep);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(21,32,46,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#fff;font-size:1.05rem}
+  .brand .mark{
+    width:30px;height:30px;border-radius:7px;
+    background:linear-gradient(135deg,var(--orange),var(--orange-deep));
+    display:grid;place-items:center;color:var(--ink);font-weight:700;font-size:.95rem;
+  }
+  .navlinks{display:flex;gap:28px}
+  .navlinks a{color:#C7D2DF;text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+  .navlinks a:hover{color:var(--orange)}
+  @media(max-width:720px){.navlinks{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:var(--ink);
+    color:#fff;
+    padding:96px 0 110px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(680px 380px at 78% 18%, rgba(255,153,0,.20), transparent 60%),
+      radial-gradient(560px 420px at 12% 90%, rgba(79,182,224,.16), transparent 60%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:700;max-width:14ch;margin:.5em 0 .35em}
+  .hero h1 .accent{color:var(--orange)}
+  .hero p.lead{font-size:clamp(1.05rem,2vw,1.35rem);color:#C7D2DF;max-width:54ch}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:600;font-size:.95rem;
+    padding:13px 24px;border-radius:8px;transition:transform .15s, background .2s;
+  }
+  .btn-primary{background:var(--orange);color:var(--ink)}
+  .btn-primary:hover{background:#FFAD33;transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.25);color:#fff}
+  .btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+
+  /* stat strip */
+  .strip{
+    position:relative;margin-top:64px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;
+  }
+  .strip div{background:var(--ink-soft);padding:22px 20px}
+  .strip .num{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:700;color:#fff}
+  .strip .num span{color:var(--orange)}
+  .strip .lab{font-size:.82rem;color:#9FB0C2;margin-top:2px}
+  @media(max-width:720px){.strip{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- SECTIONS ---------- */
+  section.block{padding:84px 0}
+  section.block.alt{background:var(--paper-warm);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .section-head{max-width:62ch;margin-bottom:48px}
+  .section-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:700;margin:.4em 0 .35em}
+  .section-head p{color:var(--text-soft);font-size:1.08rem}
+
+  /* concept lead */
+  .concept{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  @media(max-width:840px){.concept{grid-template-columns:1fr;gap:36px}}
+  .concept p{color:var(--text-soft);font-size:1.05rem;margin-bottom:18px}
+  .concept p strong{color:var(--text);font-weight:600}
+  .capex-card{
+    background:var(--ink);color:#fff;border-radius:16px;padding:34px;
+    box-shadow:0 20px 50px -24px rgba(21,32,46,.5);
+  }
+  .capex-row{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .capex-row:last-child{border-bottom:none}
+  .capex-row .tag{font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.1em;padding:5px 10px;border-radius:6px;white-space:nowrap}
+  .tag.old{background:rgba(255,255,255,.1);color:#9FB0C2}
+  .tag.new{background:var(--orange);color:var(--ink)}
+  .capex-row .desc{font-size:.95rem;color:#C7D2DF}
+
+  /* benefits grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:840px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--paper-warm);border:1px solid var(--line);border-radius:14px;padding:28px;
+    transition:transform .18s, box-shadow .18s, border-color .18s;
+  }
+  section.alt .card{background:var(--paper)}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 40px -22px rgba(21,32,46,.35);border-color:#CBD6E2}
+  .card .idx{font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:700;color:var(--orange-deep)}
+  .card h3{font-size:1.18rem;font-weight:600;margin:10px 0 8px}
+  .card p{font-size:.95rem;color:var(--text-soft)}
+
+  /* deployment models */
+  .models{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:760px){.models{grid-template-columns:1fr}}
+  .model{border-radius:14px;padding:30px;border:1px solid var(--line);background:var(--paper-warm)}
+  .model .pill{font-family:'Space Grotesk',sans-serif;display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:20px;margin-bottom:14px}
+  .model.cloud .pill{background:#FFF1DE;color:var(--orange-deep)}
+  .model.hybrid .pill{background:#E2F2FA;color:#1E7FA8}
+  .model.onprem .pill{background:#EAEEF3;color:#54637A}
+  .model h3{font-size:1.25rem;margin-bottom:8px}
+  .model p{color:var(--text-soft);font-size:.96rem}
+
+  /* infra diagram */
+  .infra{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+  @media(max-width:840px){.infra{grid-template-columns:1fr;gap:36px}}
+  .infra ul{list-style:none;margin-top:8px}
+  .infra li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:flex-start}
+  .infra li:last-child{border-bottom:none}
+  .infra li .dot{flex:none;width:11px;height:11px;border-radius:50%;margin-top:7px}
+  .infra li .dot.r{background:var(--orange)}
+  .infra li .dot.a{background:var(--sky)}
+  .infra li .dot.e{background:#9B7BE0}
+  .infra li b{font-family:'Space Grotesk',sans-serif;font-weight:600}
+  .infra li span{color:var(--text-soft);font-size:.95rem}
+  .region-vis{
+    background:var(--ink);border-radius:18px;padding:30px;
+    box-shadow:0 24px 56px -28px rgba(21,32,46,.55);
+  }
+  .region-vis .rlabel{font-family:'Space Grotesk',sans-serif;color:var(--orange);font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+  .region-box{border:1.5px dashed rgba(255,153,0,.5);border-radius:14px;padding:18px}
+  .region-box .rt{color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .az-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .az{background:var(--ink-soft);border:1px solid rgba(79,182,224,.35);border-radius:10px;padding:14px 10px;text-align:center}
+  .az .azt{color:var(--sky);font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.08em}
+  .az .dc{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  .az .dc span{height:7px;border-radius:3px;background:rgba(255,255,255,.18)}
+
+  /* services */
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:900px){.svc-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.svc-grid{grid-template-columns:1fr}}
+  .svc{background:var(--paper-warm);border:1px solid var(--line);border-radius:13px;padding:24px;transition:border-color .18s,transform .18s}
+  section.alt .svc{background:var(--paper)}
+  .svc:hover{border-color:var(--orange);transform:translateY(-3px)}
+  .svc .abbr{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;color:var(--ink)}
+  .svc .abbr em{font-style:normal;color:var(--orange-deep)}
+  .svc h3{font-size:.98rem;font-weight:600;margin:6px 0 6px}
+  .svc p{font-size:.88rem;color:var(--text-soft)}
+
+  /* shared responsibility */
+  .shared{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:760px){.shared{grid-template-columns:1fr}}
+  .resp{border-radius:16px;padding:32px}
+  .resp.aws{background:linear-gradient(160deg,var(--ink),var(--ink-soft));color:#fff}
+  .resp.cust{background:var(--paper-warm);border:1px solid var(--line)}
+  .resp .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .resp .who{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem}
+  .resp.cust .who{color:var(--ink)}
+  .resp .badge{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:20px}
+  .resp.aws .badge{background:rgba(255,153,0,.2);color:var(--orange)}
+  .resp.cust .badge{background:#FFF1DE;color:var(--orange-deep)}
+  .resp ul{list-style:none}
+  .resp li{padding:11px 0;font-size:.95rem;display:flex;gap:10px;align-items:flex-start}
+  .resp.aws li{color:#C7D2DF;border-bottom:1px solid rgba(255,255,255,.08)}
+  .resp.cust li{color:var(--text-soft);border-bottom:1px solid var(--line)}
+  .resp li:last-child{border-bottom:none}
+  .resp li::before{content:"›";color:var(--orange);font-weight:700;flex:none}
+
+  /* footer */
+  footer{background:var(--ink);color:#9FB0C2;padding:54px 0 40px;font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+  footer .brand{margin-bottom:14px}
+  footer p{max-width:46ch;line-height:1.7}
+  footer a{color:var(--orange);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer .meta{font-size:.82rem;color:#6B7B8E;margin-top:18px}
+
+  :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="mark">aws</span> Introducción a la Nube</div>
+    <div class="navlinks">
+      <a href="#nube">La nube</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#infraestructura">Infraestructura</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#seguridad">Seguridad</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--orange)">Amazon Web Services</span>
+    <h1>La nube donde se construye <span class="accent">casi todo</span>.</h1>
+    <p class="lead">AWS es la plataforma de computación en la nube de Amazon: entrega recursos de TI —cómputo, almacenamiento, bases de datos y más— bajo demanda y a través de internet, con un modelo de pago por uso.</p>
+    <div class="cta">
+      <a href="#nube" class="btn btn-primary">Empezar a explorar</a>
+      <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+    </div>
+
+    <div class="strip">
+      <div><div class="num">200<span>+</span></div><div class="lab">Servicios disponibles</div></div>
+      <div><div class="num">Regiones<span>·</span>AZ</div><div class="lab">Infraestructura global</div></div>
+      <div><div class="num">Pago<span>×</span>uso</div><div class="lab">Sin inversión inicial</div></div>
+      <div><div class="num">11<span>×9</span></div><div class="lab">Durabilidad en S3</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ¿QUÉ ES LA NUBE? -->
+<section class="block" id="nube">
+  <div class="wrap">
+    <div class="concept">
+      <div>
+        <span class="eyebrow">El concepto</span>
+        <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:700;margin:.4em 0 .5em">¿Qué es la computación en la nube?</h2>
+        <p>Es un modelo para entregar recursos de TI a través de internet, bajo demanda, sin tener que comprar ni mantener servidores propios. En lugar de adivinar cuánta capacidad necesitarás, la solicitas cuando la necesitas y la liberas cuando ya no.</p>
+        <p>Su mayor ventaja financiera es convertir los <strong>gastos de capital fijos</strong> —comprar hardware por adelantado— en <strong>gastos operativos variables</strong>: pagas únicamente por lo que consumes. Esto reduce costos fijos y da flexibilidad al presupuesto.</p>
+        <p>Todo se apoya en el modelo <strong>cliente-servidor</strong>: un cliente envía solicitudes, un servidor las procesa y responde. La nube no reemplaza ese modelo: aloja y escala la parte del servidor.</p>
+      </div>
+      <div class="capex-card">
+        <div class="capex-row">
+          <span class="tag old">Antes</span>
+          <span class="desc">Comprar servidores, montar un centro de datos, pagar mantenimiento aunque no se usen.</span>
+        </div>
+        <div class="capex-row">
+          <span class="tag new">Con AWS</span>
+          <span class="desc">Alquilar recursos por horas o segundos. Escalar arriba o abajo según la demanda real.</span>
+        </div>
+        <div class="capex-row">
+          <span class="tag new">Resultado</span>
+          <span class="desc">CapEx fijo → OpEx variable. Menos riesgo, más agilidad para innovar.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="block alt" id="beneficios">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Por qué migrar</span>
+      <h2>Los seis beneficios de la nube</h2>
+      <p>AWS resume en seis ideas el valor de operar en la nube en lugar de en un centro de datos propio.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="idx">01</div><h3>Costos variables</h3><p>Cambia los grandes gastos de capital por costos variables: paga solo por lo que usas.</p></div>
+      <div class="card"><div class="idx">02</div><h3>Economías de escala</h3><p>Aprovecha el volumen agregado de millones de clientes para obtener precios más bajos.</p></div>
+      <div class="card"><div class="idx">03</div><h3>Sin adivinar capacidad</h3><p>Escala según la demanda real, sin sobreaprovisionar ni quedarte corto.</p></div>
+      <div class="card"><div class="idx">04</div><h3>Velocidad y agilidad</h3><p>Despliega recursos en minutos y experimenta sin grandes compromisos previos.</p></div>
+      <div class="card"><div class="idx">05</div><h3>Cero centros de datos</h3><p>Deja de gastar en operar y mantener servidores físicos; enfócate en tu negocio.</p></div>
+      <div class="card"><div class="idx">06</div><h3>Global en minutos</h3><p>Llega a usuarios de todo el mundo desplegando en varias regiones rápidamente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELOS -->
+<section class="block">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Cómo se adopta</span>
+      <h2>Modelos de implementación</h2>
+      <p>Según cuánto se ejecute en la nube y cuánto en las instalaciones propias.</p>
+    </div>
+    <div class="models">
+      <div class="model cloud"><span class="pill">Nube</span><h3>Todo en la nube</h3><p>La totalidad de los recursos se ejecuta en AWS. Máxima agilidad y escalabilidad.</p></div>
+      <div class="model hybrid"><span class="pill">Híbrida</span><h3>Lo mejor de ambos</h3><p>Combina infraestructura local con la nube. Ideal para conservar el control de ciertos recursos y a la vez usar servicios de AWS.</p></div>
+      <div class="model onprem"><span class="pill">On-premises</span><h3>En las instalaciones</h3><p>Toda la infraestructura permanece en el centro de datos propio, sin usar la nube.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFRAESTRUCTURA -->
+<section class="block alt" id="infraestructura">
+  <div class="wrap">
+    <div class="infra">
+      <div>
+        <span class="eyebrow">Dónde vive todo</span>
+        <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:700;margin:.4em 0 .6em">Infraestructura global</h2>
+        <ul>
+          <li><span class="dot r"></span><span><b>Región</b> — una ubicación geográfica en el mundo que contiene tres o más zonas de disponibilidad.</span></li>
+          <li><span class="dot a"></span><span><b>Zona de disponibilidad (AZ)</b> — una ubicación aislada dentro de una región, con uno o más centros de datos independientes (energía, red y refrigeración propias).</span></li>
+          <li><span class="dot e"></span><span><b>Ubicación periférica (Edge)</b> — puntos distribuidos globalmente que almacenan contenido en caché para entregarlo con baja latencia.</span></li>
+        </ul>
+        <p style="color:var(--text-soft);margin-top:18px;font-size:.98rem">Distribuir los recursos en varias AZ y regiones habilita <strong style="color:var(--text)">alta disponibilidad</strong> y <strong style="color:var(--text)">tolerancia a errores</strong>: si una zona falla, las demás siguen operando.</p>
+      </div>
+      <div class="region-vis">
+        <div class="rlabel">Una región de AWS</div>
+        <div class="region-box">
+          <div class="rt"><span class="dot" style="width:9px;height:9px;border-radius:50%;background:var(--orange);display:inline-block"></span> Región</div>
+          <div class="az-row">
+            <div class="az"><div class="azt">AZ-1</div><div class="dc"><span></span><span></span></div></div>
+            <div class="az"><div class="azt">AZ-2</div><div class="dc"><span></span><span></span></div></div>
+            <div class="az"><div class="azt">AZ-3</div><div class="dc"><span></span><span></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="block" id="servicios">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Los pilares</span>
+      <h2>Servicios principales</h2>
+      <p>Una muestra de los servicios más usados, organizados por categoría.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><div class="abbr">Amazon <em>EC2</em></div><h3>Cómputo</h3><p>Servidores virtuales bajo demanda, con distintos tipos de instancia según la carga.</p></div>
+      <div class="svc"><div class="abbr">Amazon <em>S3</em></div><h3>Almacenamiento</h3><p>Almacenamiento de objetos escalable, con 11 nueves de durabilidad.</p></div>
+      <div class="svc"><div class="abbr">Amazon <em>RDS</em></div><h3>Bases de datos</h3><p>Bases de datos relacionales administradas: parches y copias de seguridad automáticos.</p></div>
+      <div class="svc"><div class="abbr">AWS <em>Lambda</em></div><h3>Sin servidor</h3><p>Ejecuta código en respuesta a eventos sin gestionar infraestructura.</p></div>
+      <div class="svc"><div class="abbr">Amazon <em>VPC</em></div><h3>Redes</h3><p>Una red virtual aislada y configurable para tus recursos.</p></div>
+      <div class="svc"><div class="abbr">Amazon <em>DynamoDB</em></div><h3>NoSQL</h3><p>Base de datos de clave-valor con rendimiento de milisegundos y escalado automático.</p></div>
+      <div class="svc"><div class="abbr">Amazon <em>CloudFront</em></div><h3>Entrega de contenido</h3><p>CDN que sirve contenido en caché desde las ubicaciones periféricas.</p></div>
+      <div class="svc"><div class="abbr">AWS <em>IAM</em></div><h3>Identidad</h3><p>Gestiona usuarios, roles y permisos con el principio de mínimo privilegio.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURIDAD -->
+<section class="block alt" id="seguridad">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Una regla sencilla</span>
+      <h2>Modelo de responsabilidad compartida</h2>
+      <p>AWS protege la seguridad <strong>de</strong> la nube; el cliente protege la seguridad <strong>en</strong> la nube.</p>
+    </div>
+    <div class="shared">
+      <div class="resp aws">
+        <div class="top"><span class="who">AWS</span><span class="badge">Seguridad de la nube</span></div>
+        <ul>
+          <li>Seguridad física de los centros de datos</li>
+          <li>Hardware e infraestructura de red</li>
+          <li>Software base e hipervisor</li>
+          <li>Energía, refrigeración y mantenimiento</li>
+        </ul>
+      </div>
+      <div class="resp cust">
+        <div class="top"><span class="who">Cliente</span><span class="badge">Seguridad en la nube</span></div>
+        <ul>
+          <li>Cifrado de los datos del cliente</li>
+          <li>Configuración de redes y grupos de seguridad</li>
+          <li>Gestión de identidades y accesos (IAM)</li>
+          <li>Aplicaciones y sistema operativo (en IaaS)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand"><span class="mark">aws</span> Introducción a la Nube</div>
+      <p>Página estática informativa sobre los fundamentos de Amazon Web Services, alojada en una instancia Amazon EC2 dentro de la capa gratuita de AWS.</p>
+      <p class="meta">Proyecto académico · Universidad de la Sierra Juárez (UNSIJ) · No afiliado a Amazon Web Services, Inc.</p>
+    </div>
+    <div>
+      <p style="margin-bottom:8px"><strong style="color:#C7D2DF">Recursos</strong></p>
+      <p><a href="https://aws.amazon.com/es/what-is-aws/" target="_blank" rel="noopener">¿Qué es AWS? →</a></p>
+      <p><a href="https://aws.amazon.com/es/free/" target="_blank" rel="noopener">Capa gratuita de AWS →</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
