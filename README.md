@@ -4,7 +4,7 @@ Página web estática informativa sobre los fundamentos de **Amazon Web Services
 
 Proyecto académico desarrollado para demostrar la configuración, el despliegue y la securización de una aplicación web en la infraestructura de AWS.
 
-🔗 **Sitio en vivo:** `http://<IP-PÚBLICA>`
+🔗 **Sitio en vivo:** `http://<http://3.89.24.94/>`
 
 ---
 
